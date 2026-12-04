@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#17110d" />
+<title>Royal Dhaba | Digital Menu</title>
+<style>
+:root{--bg:#f7f3ed;--ink:#211912;--muted:#766b60;--accent:#b64b22;--accent2:#e9a23b;--card:#fffdf9;--line:#eadfd2;--green:#197b45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:radial-gradient(circle at 85% 10%,#704020 0,#2b1b12 35%,#17110d 75%);color:#fff;padding:28px 18px 24px;text-align:center}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border:2px solid var(--accent2);border-radius:50%;font-size:27px;margin-bottom:8px}
+h1{margin:0;font-size:30px;letter-spacing:1.5px}.tag{margin:5px 0 0;color:#f1d4ae;font-size:13px;letter-spacing:1px}
+.header-row{max-width:760px;margin:18px auto 0;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+select,button{font:inherit}.lang{background:#fff;color:#24180f;border:0;border-radius:10px;padding:10px 12px;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:18px 14px 110px}.intro{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 14px}.intro h2{font-size:20px;margin:0}.intro p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.pill{background:#f2e4d3;color:#7c351c;border-radius:30px;padding:7px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.location{display:flex;gap:8px;margin:12px 0 16px}.location label{font-size:13px;font-weight:700;align-self:center}.location select{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}.item{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 2px 7px #43230b08}.foodname{font-weight:750;font-size:16px}.kn{font-size:13px;color:var(--muted);margin-top:3px}.price{font-weight:800;color:var(--accent);margin-top:7px}.controls{display:flex;align-items:center;gap:9px}.qty{min-width:18px;text-align:center;font-weight:750}.step{width:34px;height:34px;border:0;border-radius:10px;background:#f3e6d8;color:#7d351b;font-size:21px;font-weight:700;cursor:pointer}.step.add{background:var(--accent);color:white;font-size:19px}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#fffdf9;border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #21191212}.cartinner{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.total-label{font-size:12px;color:var(--muted)}.total{font-size:21px;font-weight:850}.send{background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;flex:0 0 auto}.send:disabled{opacity:.45;cursor:not-allowed}.note{text-align:center;color:var(--muted);font-size:11px;margin-top:7px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}.item{min-height:105px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🍗</div>
+  <h1>ROYAL DHABA</h1>
+  <p class="tag">TASTE • QUALITY • HOSPITALITY</p>
+  <div class="header-row"><span id="subhead">Digital Menu · Order on WhatsApp</span><select class="lang" id="language" aria-label="Language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option></select></div>
+</header>
+<main>
+  <div class="intro"><div><h2 id="menuTitle">Our Menu</h2><p id="menuSub">Choose your favourite dishes</p></div><span class="pill" id="count">10 ITEMS</span></div>
+  <div class="location"><label id="locationLabel" for="spot">Your table / counter</label><select id="spot"><option>Table 1</option><option>Table 2</option><option>Table 3</option><option>Table 4</option><option>Table 5</option><option>Table 6</option><option>Table 7</option><option>Table 8</option><option>Counter 1</option><option>Counter 2</option><option>Counter 3</option><option>Counter 4</option><option>Counter 5</option><option>Takeaway</option></select></div>
+  <section class="grid" id="menu"></section>
+</main>
+<div class="cart"><div class="cartinner"><div><div class="total-label" id="totalLabel">ORDER TOTAL</div><div class="total" id="total">₹0</div></div><button class="send" id="send" disabled>Order on WhatsApp →</button></div><div class="note" id="note">Your WhatsApp will open with the order. Please tap Send to confirm.</div></div>
+<script>
+const phone='918517353815';
+const dishes=[
+ {en:'Chicken Biryani',kn:'ಚಿಕನ್ ಬಿರಿಯಾನಿ',price:160},
+ {en:'Chicken Kabab',kn:'ಚಿಕನ್ ಕಬಾಬ್',price:180},
+ {en:'Chicken Tandoori (Half)',kn:'ಚಿಕನ್ ತಂದೂರಿ (ಅರ್ಧ)',price:220},
+ {en:'Chicken 65',kn:'ಚಿಕನ್ 65',price:180},
+ {en:'Chicken Curry',kn:'ಚಿಕನ್ ಕರಿ',price:180},
+ {en:'Mutton Biryani',kn:'ಮಟನ್ ಬಿರಿಯಾನಿ',price:330},
+ {en:'Fish Fry',kn:'ಫಿಶ್ ಫ್ರೈ',price:120},
+ {en:'Egg Rice',kn:'ಎಗ್ ರೈಸ್',price:100},
+ {en:'Parotta (1 pc)',kn:'ಪರೋಟ (1 ಪೀಸ್)',price:20},
+ {en:'Roti (1 pc)',kn:'ರೊಟ್ಟಿ (1 ಪೀಸ್)',price:20}
+];
+let quantities=dishes.map(()=>0);let lang='en';
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);const initialSpot=params.get('spot');if(initialSpot){const opts=[...$('spot').options];const found=opts.find(o=>o.text.toLowerCase()===initialSpot.toLowerCase());if(found)$('spot').value=found.text;}
+function render(){
+ $('menu').innerHTML=dishes.map((d,i)=>`<article class="item"><div><div class="foodname">${lang==='en'?d.en:d.kn}</div><div class="kn">${lang==='en'?d.kn:d.en}</div><div class="price">₹${d.price}</div></div><div class="controls"><button class="step" aria-label="Decrease" onclick="change(${i},-1)">−</button><span class="qty">${quantities[i]}</span><button class="step add" aria-label="Add" onclick="change(${i},1)">+</button></div></article>`).join('');
+ const total=quantities.reduce((s,q,i)=>s+q*dishes[i].price,0);$('total').textContent='₹'+total;$('send').disabled=total===0;
+ $('menuTitle').textContent=lang==='en'?'Our Menu':'ನಮ್ಮ ಆಹಾರ ಪಟ್ಟಿ';$('menuSub').textContent=lang==='en'?'Choose your favourite dishes':'ನಿಮಗೆ ಬೇಕಾದ ಆಹಾರ ಆಯ್ಕೆಮಾಡಿ';$('locationLabel').textContent=lang==='en'?'Your table / counter':'ನಿಮ್ಮ ಟೇಬಲ್ / ಕೌಂಟರ್';$('totalLabel').textContent=lang==='en'?'ORDER TOTAL':'ಒಟ್ಟು ಬಿಲ್';$('send').textContent=lang==='en'?'Order on WhatsApp →':'WhatsApp ಮೂಲಕ ಆರ್ಡರ್ →';$('note').textContent=lang==='en'?'WhatsApp opens with your order. Please tap Send to confirm.':'ನಿಮ್ಮ ಆರ್ಡರ್ WhatsAppನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ. ಖಚಿತಪಡಿಸಲು Send ಒತ್ತಿ.';$('count').textContent=lang==='en'?'10 ITEMS':'10 ಆಹಾರಗಳು';$('subhead').textContent=lang==='en'?'Digital Menu · Order on WhatsApp':'ಡಿಜಿಟಲ್ ಮೆನು · WhatsApp ಮೂಲಕ ಆರ್ಡರ್';
+}
+function change(i,n){quantities[i]=Math.max(0,quantities[i]+n);render();}
+$('language').addEventListener('change',e=>{lang=e.target.value;render()});
+$('send').addEventListener('click',()=>{const spot=$('spot').value;const lines=dishes.map((d,i)=>quantities[i]?`${d.en} (${d.kn}) x ${quantities[i]} = ₹${d.price*quantities[i]}`:null).filter(Boolean);const total=quantities.reduce((s,q,i)=>s+q*dishes[i].price,0);const message=`🍗 ROYAL DHABA – NEW ORDER\n\n📍 Table / Counter: ${spot}\n\n${lines.join('\n')}\n\n💰 TOTAL: ₹${total}\n\nPlease confirm my order.`;window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank');});
+render();
+</script>
+</body>
+</html>
